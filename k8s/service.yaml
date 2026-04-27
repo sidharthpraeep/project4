@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend-svc
+  namespace: ecommerce
+
+spec:
+  type: LoadBalancer   # ✅ ADD THIS LINE
+
+  selector:
+    app: frontend
+    slot: blue
+
+  ports:
+    - port: 80
+      targetPort: 80
